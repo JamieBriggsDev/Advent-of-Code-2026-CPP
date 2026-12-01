@@ -32,7 +32,8 @@ the repo, so they decline any request that touches a solution.
 
 ## Requirements
 
-- GCC 16+ (or another compiler with C++26 support)
+- GCC 16+ (or another compiler with C++26 support). On macOS, `brew install gcc`: CMake picks up
+  Homebrew's `g++-16` automatically, since Apple Clang can't build the repo.
 - CMake 3.30+ and Ninja
 - googletest is downloaded automatically by CMake; nothing to install.
 
