@@ -5,9 +5,10 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 ## Use of AI
 
 AI is used in this repo only for **tooling**: GitHub workflows, CMake files, and documentation such as
-this README. The point is to get the harness set up faster, so I can spend my time on solving the
-puzzles themselves. It is never used for puzzle solutions. Every Day, and the shared helpers in `cpp/core/`,
-are written by me without AI help: no generated code, hints, reviews, or debugging.
+this README. The point is to speed up the setup around the harness (building, testing, CI and docs),
+so I can spend my time on solving the puzzles themselves. It is never used for puzzle solutions. Every
+Day, the harness in `cpp/harness/`, and the shared helpers in `cpp/core/` are written by me without AI
+help: no generated code, hints, reviews, or debugging.
 
 This rule is written down in [`CLAUDE.md`](CLAUDE.md), which AI coding agents read before working on
 the repo, so they decline any request that touches a solution.
