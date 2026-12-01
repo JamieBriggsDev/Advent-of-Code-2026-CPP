@@ -14,11 +14,12 @@ jobs:
 
     permissions:
       contents: read
+      actions: read
       checks: write
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The checkout is owned by a different user than the container's root, so git refuses
       # to read it ("dubious ownership"). dorny/test-reporter needs git to list tracked files.
@@ -45,14 +46,14 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: gtest-results
           path: build/release/test-results
 
       - name: Publish Test Report
         if: always()
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v3
         with:
           name: Google Tests
           path: build/release/test-results/**/*.xml
