@@ -7,7 +7,7 @@
 #include "AocException.h"
 #include "Pair.h"
 
-namespace core {
+namespace aoc::core {
   enum Orientation {
     NORTH,
     NORTH_EAST,
@@ -106,6 +106,6 @@ namespace core {
         throw AocException("Invalid pair for orientation");
       }
   };
-}
+} // namespace aoc::core
 
 #endif //ORIENTATION_H

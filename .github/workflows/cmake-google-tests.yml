@@ -9,6 +9,8 @@ on:
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    # Stock Ubuntu g++ can't build C++26; use the official GCC image instead.
+    container: gcc:16
 
     permissions:
       contents: read
@@ -18,41 +20,32 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install CMake and Ninja
         run: |
-          sudo apt-get update
-          sudo apt-get install -y cmake ninja-build g++ # or clang if you prefer
+          apt-get update
+          apt-get install -y --no-install-recommends cmake ninja-build
 
-      - name: Configure CMake
-        run: |
-          cmake -S . -B build \
-                -G Ninja \
-                -DCMAKE_BUILD_TYPE=Release
+      - name: Configure
+        run: cmake --preset release
 
       - name: Build
-        run: |
-          cmake --build build --config Release
+        run: cmake --build --preset release
 
-      - name: Run Google Tests
-        run: |
-          # Option 1: run the test binary directly
-          ./build/googletest/Google_Tests_run\
-            --gtest_output=xml:./build/test-results/gtest-results.xml
-
-          # Option 2 (if you add enable_testing()/add_test() in CMake): use ctest
-          # ctest --test-dir build --output-on-failure
+      # Tests only ever use committed Example Inputs; Puzzle Inputs are never in the repo.
+      - name: Test
+        run: ctest --preset release --output-junit test-results/gtest-results.xml
 
       - name: Upload test results
-        if: always()  # still upload if tests fail
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: gtest-results
-          path: build/test-results
+          path: build/release/test-results
 
       - name: Publish Test Report
         if: always()
         uses: dorny/test-reporter@v1
         with:
           name: Google Tests
-          path: build/test-results/**/*.xml
-          reporter: jest-junit   # JUnit-compatible parser
+          path: build/release/test-results/**/*.xml
+          reporter: jest-junit

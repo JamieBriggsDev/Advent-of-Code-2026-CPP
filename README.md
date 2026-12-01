@@ -1,82 +1,128 @@
 # Advent of Code 2026
 
-Welcome to my 2026 Advent of Code project!
+My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-There are some files which have existed since the beginning of 2026's AoC, and they're taken from previous years. They
-are essentially core `helper` libraries which just help speed the process of working on a solution such as opening a file or code
-layout. This helps myself with focusing on working on the solution rather than project quality of life.
+## Requirements
 
-## Puzzle inputs!
+- GCC 16+ (or another compiler with C++26 support)
+- CMake 3.30+ and Ninja
+- googletest is downloaded automatically by CMake; nothing to install.
 
-You will have to include the test inputs yourself as they are not included in the repository:
-
-```shell
-mkdir input
-cd input
-touch day1.txt
-```
-
-## Running the code
-
-### CLion
-
-If you would like to run this project locally, it is easiest to open the project in CLion as there are configurations
-which should already have been created.
-
-### CMake
-
-However, you can compile and run the project yourself using CMake.
+## Starting a new day
 
 ```shell
-# Create and open build directory
-mkdir build
-cd build
-
-# Run CMake from the build directory to generate build files
-cmake ..
-
-# Build the application
-make
+scripts/new-day.sh 3
 ```
 
-Once the application is built, you can run the solutions via arguments passed.
+This creates:
+
+| File | What to do with it |
+|---|---|
+| `cpp/day03/Day03.h`, `Day03.cpp` | Write the solution in `partOne` / `partTwo` |
+| `tests/day03/Day03Tests.cpp` | Fill in the expected Example answers, delete the `GTEST_SKIP()` lines |
+| `examples/day03.txt` | Paste the Example Input from the puzzle text |
+| `input/day03.txt` | Your Puzzle Input, downloaded automatically if a session is set up (see below) |
+
+The Day registers itself with `REGISTER_DAY(3, Day03)`, so nothing else needs editing. **You never edit
+any `CMakeLists.txt`**: every `.cpp` under `cpp/` and `tests/` is picked up on the next build.
+
+If Part Two's example differs from Part One's, put it in `examples/day03-2.txt`; it's used for Part Two
+automatically.
+
+### Downloading Puzzle Input automatically (optional, one-off setup)
+
+1. Log in at [adventofcode.com](https://adventofcode.com).
+2. Open DevTools (F12) → **Application** (Chrome) / **Storage** (Firefox) → **Cookies** →
+   `https://adventofcode.com`, and copy the value of the `session` cookie.
+3. Save it in the repo root: `echo '<value>' > .aoc-session` (git-ignored), or export `AOC_SESSION`.
+
+The cookie lasts roughly a month, so this is once per season. If it expires the script says so and still
+scaffolds the Day. Downloads are cached, never re-fetched, and never attempted before the puzzle unlocks.
+
+Without a session, paste your input into `input/dayNN.txt` yourself. **Puzzle Inputs are never
+committed**: Advent of Code asks that they aren't shared.
+
+## Writing a Day
+
+```cpp
+Answer Day03::partOne(const Input &input) {
+  long long total = 0;
+  for (const auto &line : input.lines()) { /* ... */ }
+  return total;                       // any integer or string
+}
+```
+
+- `input.lines()`: every line
+- `input.blocks()`: groups of lines separated by blank lines
+- `input.text()`: the whole thing as one string
+- `exampleMode`: `true` when running against Example Input, for puzzles whose constants differ (e.g. grid size)
+
+Reusable helpers (`Pair`, `Grid`, `Orientation`, `Range`) live in `cpp/core/` under `aoc::core`.
+
+## Running
 
 ```shell
-# In ./build directory created in previous step
-./aoc2026 1 # Runs solutions from day 1
-./aoc2026 9 # Runs solutions form day 9
+cmake --preset release            # once (or debug)
+cmake --build --preset release
+
+./build/release/aoc2026                 # highest registered Day, both parts, Puzzle Input
+./build/release/aoc2026 3               # Day 3
+./build/release/aoc2026 3 --example     # Day 3 against its Example Input
+./build/release/aoc2026 3 --part 2      # Part Two only
+./build/release/aoc2026 --all           # every registered Day
+./build/release/aoc2026 --help
 ```
+
+Paths are resolved from the project root, so the binary works from any directory.
+
+## Testing
+
+```shell
+ctest --preset release
+```
+
+Tests run against Example Input only, so they pass on any machine (and in CI).
+
+## VSCode
+
+Open the folder and install the recommended extensions when prompted (CMake Tools, clangd, CodeLLDB).
+
+- **F5 → "Run Day"**: asks for the day and Puzzle/Example Input, builds, and runs under the debugger.
+- **F5 → "Run current Day"**: runs the Day whose `dayNN` folder the open file is in.
+- **Testing sidebar**: every test, with run and debug buttons.
+- **Terminal → Run Task → "aoc: new day"**: runs the scaffold script.
+
+clangd reads `compile_commands.json`, which CMake Tools copies to the repo root after configuring.
+
+## CLion
+
+Open the folder; CLion imports the `debug` / `release` profiles from `CMakePresets.json`.
 
 ## Project layout
 
-There are 4 main directories within this project:
-
-- `./cpp`: Contains source code for Advent of Code
-- `./sample_input`: Similar to `./input`, but created based on the puzzle instructions or created by myself. They should
-  be labelled as `dayX.txt`.
-- `./puzzle`: Contains markdown files which have the puzzles copied into them.
+```
+cpp/harness/   Day, Answer, Input, CLI: the plumbing
+cpp/core/      reusable puzzle helpers
+cpp/dayNN/     one folder per Day
+tests/         googletest tests, mirroring cpp/
+examples/      Example Inputs (committed)
+input/         Puzzle Inputs (git-ignored)
+scripts/       new-day.sh
+```
 
 ## Days
 
-Here are markdown files containing the various puzzles which need completing. They're essentially a copy and paste from
-Advent of Code's website, but copying them and formatting to markdown helps me to more time to understand the puzzle
-which
-needs solving.
-
-> Mark days I have finished with ⭐️
-
-| Day                                            | Part One | Part Two |
-|------------------------------------------------|----------|----------|
-| [Day 1](https://adventofcode.com/2026/day/1)   |        |        | 
-| [Day 2](https://adventofcode.com/2026/day/2)   |        |        | 
-| [Day 3](https://adventofcode.com/2026/day/3)   |        |        | 
-| [Day 4](https://adventofcode.com/2026/day/4)   |        |        | 
-| [Day 5](https://adventofcode.com/2026/day/5)   |        |          | 
-| [Day 6](https://adventofcode.com/2026/day/6)   |          |          | 
-| [Day 7](https://adventofcode.com/2026/day/7)   |        |          | 
-| [Day 8](https://adventofcode.com/2026/day/8)   |        |        | 
-| [Day 9](https://adventofcode.com/2026/day/9)   |        |          | 
-| [Day 10](https://adventofcode.com/2026/day/10) |          |          | 
-| [Day 11](https://adventofcode.com/2026/day/11) |          |          | 
-| [Day12](https://adventofcode.com/2026/day/12)  |          |          | 
-
+| Day | Part One | Part Two |
+|---|---|---|
+| [Day 1](https://adventofcode.com/2026/day/1) | | |
+| [Day 2](https://adventofcode.com/2026/day/2) | | |
+| [Day 3](https://adventofcode.com/2026/day/3) | | |
+| [Day 4](https://adventofcode.com/2026/day/4) | | |
+| [Day 5](https://adventofcode.com/2026/day/5) | | |
+| [Day 6](https://adventofcode.com/2026/day/6) | | |
+| [Day 7](https://adventofcode.com/2026/day/7) | | |
+| [Day 8](https://adventofcode.com/2026/day/8) | | |
+| [Day 9](https://adventofcode.com/2026/day/9) | | |
+| [Day 10](https://adventofcode.com/2026/day/10) | | |
+| [Day 11](https://adventofcode.com/2026/day/11) | | |
+| [Day 12](https://adventofcode.com/2026/day/12) | | |

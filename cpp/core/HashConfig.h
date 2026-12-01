@@ -5,15 +5,21 @@
 #ifndef HASHCONFIG_H
 #define HASHCONFIG_H
 
-#include <utility>
+#include <cstddef>
 #include <functional>
+#include <utility>
+
+#include "core/Hash.h"
+#include "core/Pair.h"
 
 namespace std {
   template<>
-  struct hash<std::pair<core::Pair, core::Pair>> {
-    std::size_t operator()(const std::pair<core::Pair, core::Pair>& p) const {
-      std::hash<int> hasher; // Example: hashing integers
-      return hasher(p.first.x) ^ hasher(p.first.y) ^ hasher(p.second.x) ^ hasher(p.second.y);
+  struct hash<std::pair<aoc::core::Pair, aoc::core::Pair>> {
+    std::size_t operator()(const std::pair<aoc::core::Pair, aoc::core::Pair>& p) const noexcept {
+      std::size_t seed = 0;
+      aoc::core::hashCombine(seed, p.first);
+      aoc::core::hashCombine(seed, p.second);
+      return seed;
     }
   };
 }
