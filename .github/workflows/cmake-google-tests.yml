@@ -37,8 +37,11 @@ jobs:
         run: cmake --build --preset release
 
       # Tests only ever use committed Example Inputs; Puzzle Inputs are never in the repo.
+      # googletest's own XML (one file per test, as ctest runs each separately) rather than
+      # ctest --output-junit: ctest's file has a <testsuite> root, which dorny's jest-junit
+      # parser can't read; it needs gtest's <testsuites> root.
       - name: Test
-        run: ctest --preset release --output-junit test-results/gtest-results.xml
+        run: GTEST_OUTPUT="xml:$PWD/build/release/test-results/" ctest --preset release
 
       - name: Upload test results
         if: always()
