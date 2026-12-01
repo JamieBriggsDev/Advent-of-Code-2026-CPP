@@ -1,7 +1,3 @@
-//
-// Created by Jamie Briggs on 01/12/2026.
-//
-
 #include <gtest/gtest.h>
 #include "core/Range.h"
 

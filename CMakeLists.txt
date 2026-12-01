@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.30)
-project(aoc2026 LANGUAGES CXX)
+project(aoc LANGUAGES CXX)
+
+# The Advent of Code event year. The only place it's set: change it with scripts/set-year.sh.
+set(AOC_YEAR 2026)
 
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -15,11 +18,11 @@ file(GLOB_RECURSE AOC_SOURCES CONFIGURE_DEPENDS
 )
 add_library(aoc_lib OBJECT ${AOC_SOURCES})
 target_include_directories(aoc_lib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/cpp")
-target_compile_definitions(aoc_lib PUBLIC AOC_ROOT_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(aoc_lib PUBLIC AOC_ROOT_DIR="${CMAKE_CURRENT_SOURCE_DIR}" AOC_YEAR=${AOC_YEAR})
 target_compile_options(aoc_lib PUBLIC $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra>)
 
-add_executable(aoc2026 main.cpp)
-target_link_libraries(aoc2026 PRIVATE aoc_lib)
+add_executable(aoc main.cpp)
+target_link_libraries(aoc PRIVATE aoc_lib)
 
 enable_testing()
 add_subdirectory(tests)

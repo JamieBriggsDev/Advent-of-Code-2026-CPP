@@ -8,12 +8,15 @@
 # Downloads are cached (never re-fetched) and never attempted before the puzzle unlocks.
 set -euo pipefail
 
-YEAR=2026
 LAST_DAY=12
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 die() { echo "error: $*" >&2; exit 1; }
+
+# The event year lives in CMakeLists.txt (set(AOC_YEAR ...)); change it with scripts/set-year.sh.
+YEAR="$(sed -n 's/^set(AOC_YEAR \([0-9]\{4\}\)).*/\1/p' "$root/CMakeLists.txt")"
+[[ -n "$YEAR" ]] || die "couldn't read AOC_YEAR from CMakeLists.txt"
 
 [[ $# -eq 1 && "$1" =~ ^[0-9]+$ ]] || die "usage: scripts/new-day.sh <day 1-$LAST_DAY>"
 day=$((10#$1))

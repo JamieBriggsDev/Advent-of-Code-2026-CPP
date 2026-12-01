@@ -1,9 +1,4 @@
-//
-// Created by Jamie Briggs on 02/12/2026.
-//
-
-#ifndef AOC2026_RANGE_H
-#define AOC2026_RANGE_H
+#pragma once
 
 #include <string>
 #include <vector>
@@ -31,5 +26,3 @@ namespace aoc::core {
   };
 
 } // namespace aoc::core
-
-#endif // AOC2026_RANGE_H
