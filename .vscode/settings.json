@@ -3,6 +3,12 @@
   "cmake.configureOnOpen": true,
   "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
   "cmake.ctest.testExplorerIntegrationEnabled": true,
+  // Show the whole multi-line GoogleTest failure inline (the default stops after the word "Failure").
+  "cmake.ctest.failurePatterns": [
+    { "regexp": "(.*?):(\\d+): *(?:error: *)(.*)" },
+    { "regexp": "(.*?)\\((\\d+)\\): *(?:error: *)(.*)" },
+    { "regexp": "(.*?):(\\d+): *(Failure[\\s\\S]*?)(?=\\n\\[  FAILED|\\n[^\\n]*?:\\d+: *Failure|$)" }
+  ],
 
   "clangd.arguments": [
     "--compile-commands-dir=${workspaceFolder}",

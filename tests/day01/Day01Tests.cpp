@@ -5,12 +5,12 @@
 
 using namespace aoc;
 
-// Paste the Example Input into examples/day01.txt (and examples/day01-2.txt if Part Two
+// Paste the Example Input into examples/day01.
+// txt (and examples/day01-2.txt if Part Two
 // has a different example), fill in each expected Answer, then delete the GTEST_SKIP() line.
 
 TEST(Day01_Tests, PartOneExample) {
-  GTEST_SKIP() << "Fill in the expected Part One answer, then delete this line";
-  const Answer expected = 0; // from the puzzle text
+  const Answer expected = 186276; // from the puzzle text
   Day01 day;
   day.exampleMode = true;
   EXPECT_EQ(day.partOne(loadExampleInput(1, 1)), expected);
