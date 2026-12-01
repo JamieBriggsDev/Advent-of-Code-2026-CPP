@@ -8,6 +8,18 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 - CMake 3.30+ and Ninja
 - googletest is downloaded automatically by CMake; nothing to install.
 
+## Starting a new year
+
+This repo is set up as a template. For a new event, create a repo from it, then set the year:
+
+```shell
+scripts/set-year.sh 2027
+```
+
+That updates `AOC_YEAR` in `CMakeLists.txt` (used by the binary's help text and by
+`scripts/new-day.sh` for downloads) and the year in this README. Re-run `cmake --preset release`
+afterwards so the build picks it up.
+
 ## Starting a new day
 
 ```shell
@@ -72,22 +84,22 @@ cmake --preset release
 cmake --build --preset release
 
 # Run
-./build/release/aoc2026                 # highest registered Day, both parts, Puzzle Input
-./build/release/aoc2026 3               # Day 3
-./build/release/aoc2026 3 --example     # Day 3 against its Example Input (Example Mode on)
-./build/release/aoc2026 3 --part 2      # Part Two only
-./build/release/aoc2026 --all           # every registered Day
-./build/release/aoc2026 --help          # all options
+./build/release/aoc                 # highest registered Day, both parts, Puzzle Input
+./build/release/aoc 3               # Day 3
+./build/release/aoc 3 --example     # Day 3 against its Example Input (Example Mode on)
+./build/release/aoc 3 --part 2      # Part Two only
+./build/release/aoc --all           # every registered Day
+./build/release/aoc --help          # all options
 ```
 
 A typical loop while solving:
 
 ```shell
-cmake --build --preset release && ./build/release/aoc2026 3 -e
+cmake --build --preset release && ./build/release/aoc 3 -e
 ```
 
 Paths are resolved from the project root, so the binary works from any directory. Swap `release` for
-`debug` (binary at `./build/debug/aoc2026`) when you want to attach a debugger.
+`debug` (binary at `./build/debug/aoc`) when you want to attach a debugger.
 
 ### Testing
 
@@ -139,7 +151,7 @@ cpp/dayNN/     one folder per Day
 tests/         googletest tests, mirroring cpp/
 examples/      Example Inputs (committed)
 input/         Puzzle Inputs (git-ignored)
-scripts/       new-day.sh
+scripts/       new-day.sh, set-year.sh
 ```
 
 ## Days

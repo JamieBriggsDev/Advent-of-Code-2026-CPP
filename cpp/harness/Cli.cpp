@@ -102,9 +102,9 @@ namespace aoc {
   }
 
   std::string usage() {
-    return std::format(R"(Usage: aoc2026 [DAY] [options]
+    return std::format(R"(Usage: aoc [DAY] [options]
 
-Runs Advent of Code 2026 solutions.
+Runs Advent of Code {} solutions.
 
   DAY               Day number {}-{} (also accepts "day03"). Default: highest registered Day.
 
@@ -117,12 +117,12 @@ Options:
   -h, --help        Show this help.
 
 Examples:
-  aoc2026                 Latest Day, both parts, Puzzle Input
-  aoc2026 3 --example     Day 3 against its Example Input
-  aoc2026 3 --part 2      Day 3, Part Two only
-  aoc2026 --all           Every registered Day
+  aoc                     Latest Day, both parts, Puzzle Input
+  aoc 3 --example         Day 3 against its Example Input
+  aoc 3 --part 2          Day 3, Part Two only
+  aoc --all               Every registered Day
 )",
-                       kFirstDay, kLastDay);
+                       AOC_YEAR, kFirstDay, kLastDay);
   }
 
   std::string formatDuration(std::chrono::nanoseconds duration) {

@@ -1,7 +1,3 @@
-//
-// Created by Jamie Briggs on 02/12/2026.
-//
-
 #include "core/Range.h"
 
 

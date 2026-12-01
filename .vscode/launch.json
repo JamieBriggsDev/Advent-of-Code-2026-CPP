@@ -5,7 +5,7 @@
       "name": "Run Day",
       "type": "lldb",
       "request": "launch",
-      "program": "${workspaceFolder}/build/debug/aoc2026",
+      "program": "${workspaceFolder}/build/debug/aoc",
       "args": ["${input:day}", "${input:inputKind}"],
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "aoc: build (debug)"
@@ -14,7 +14,7 @@
       "name": "Run current Day (open file's dayNN folder)",
       "type": "lldb",
       "request": "launch",
-      "program": "${workspaceFolder}/build/debug/aoc2026",
+      "program": "${workspaceFolder}/build/debug/aoc",
       "args": ["${fileDirnameBasename}", "${input:inputKind}"],
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "aoc: build (debug)"
@@ -23,7 +23,7 @@
       "name": "Run all Days",
       "type": "lldb",
       "request": "launch",
-      "program": "${workspaceFolder}/build/debug/aoc2026",
+      "program": "${workspaceFolder}/build/debug/aoc",
       "args": ["--all", "${input:inputKind}"],
       "cwd": "${workspaceFolder}",
       "preLaunchTask": "aoc: build (debug)"
