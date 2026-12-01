@@ -1,7 +1,6 @@
 #include "day01/Day01.h"
 #include <cstdlib>
 #include <print>
-#include <set>
 #include <string>
 
 using namespace std;
@@ -25,11 +24,7 @@ namespace aoc {
     std::partial_sort(items.begin(), items.begin() + n, items.end(),
                       [](const auto &a, const auto &b) { return a.second > b.second; });
 
-    long sum = 0;
-    for (size_t i = 0; i < n; ++i) {
-      sum += items[i].second;
-    }
-    return sum;
+    return items[0].first * items[1].first * items[2].first;
   }
 
   Answer Day01::partTwo([[maybe_unused]] const Input &input) { return "TODO"; }
