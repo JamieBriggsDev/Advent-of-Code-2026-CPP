@@ -1,4 +1,14 @@
 cmake_minimum_required(VERSION 3.30)
+
+# macOS's default c++ is Apple Clang, which can't build this repo: use Homebrew's GCC if it's there.
+# Must run before project(). An explicit CXX or -DCMAKE_CXX_COMPILER still wins; other OSes are untouched.
+if(CMAKE_HOST_APPLE AND NOT DEFINED CMAKE_CXX_COMPILER AND NOT DEFINED ENV{CXX})
+    find_program(AOC_HOMEBREW_GXX NAMES g++-16 PATHS /opt/homebrew/bin /usr/local/bin NO_DEFAULT_PATH)
+    if(AOC_HOMEBREW_GXX)
+        set(CMAKE_CXX_COMPILER "${AOC_HOMEBREW_GXX}")
+    endif()
+endif()
+
 project(aoc LANGUAGES CXX)
 
 # The Advent of Code event year. The only place it's set: change it with scripts/set-year.sh.

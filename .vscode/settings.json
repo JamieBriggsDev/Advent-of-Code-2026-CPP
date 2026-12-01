@@ -12,7 +12,7 @@
 
   "clangd.arguments": [
     "--compile-commands-dir=${workspaceFolder}",
-    "--query-driver=/usr/bin/g++,/usr/bin/c++,/usr/local/bin/g++",
+    "--query-driver=/usr/bin/g++,/usr/bin/c++,/usr/local/bin/g++,/opt/homebrew/bin/g++-*,/usr/local/bin/g++-*",
     "--clang-tidy",
     "--header-insertion=never"
   ],
