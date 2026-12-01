@@ -20,6 +20,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # The checkout is owned by a different user than the container's root, so git refuses
+      # to read it ("dubious ownership"). dorny/test-reporter needs git to list tracked files.
+      - name: Mark workspace as a safe git directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
       - name: Install CMake and Ninja
         run: |
           apt-get update

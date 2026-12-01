@@ -59,23 +59,37 @@ Answer Day03::partOne(const Input &input) {
 
 Reusable helpers (`Pair`, `Grid`, `Orientation`, `Range`) live in `cpp/core/` under `aoc::core`.
 
-## Running
+## Building and running from the command line
+
+All commands run from the repo root. There are two presets: **`release`** (optimised, use it for real
+timings) and **`debug`** (debug symbols, faster to compile). Each builds into `build/<preset>/`.
 
 ```shell
-cmake --preset release            # once (or debug)
+# Configure: once per preset (re-run only if CMakePresets.json changes)
+cmake --preset release
+
+# Build: after every change
 cmake --build --preset release
 
+# Run
 ./build/release/aoc2026                 # highest registered Day, both parts, Puzzle Input
 ./build/release/aoc2026 3               # Day 3
-./build/release/aoc2026 3 --example     # Day 3 against its Example Input
+./build/release/aoc2026 3 --example     # Day 3 against its Example Input (Example Mode on)
 ./build/release/aoc2026 3 --part 2      # Part Two only
 ./build/release/aoc2026 --all           # every registered Day
-./build/release/aoc2026 --help
+./build/release/aoc2026 --help          # all options
 ```
 
-Paths are resolved from the project root, so the binary works from any directory.
+A typical loop while solving:
 
-## Testing
+```shell
+cmake --build --preset release && ./build/release/aoc2026 3 -e
+```
+
+Paths are resolved from the project root, so the binary works from any directory. Swap `release` for
+`debug` (binary at `./build/debug/aoc2026`) when you want to attach a debugger.
+
+### Testing
 
 ```shell
 ctest --preset release
@@ -83,16 +97,34 @@ ctest --preset release
 
 Tests run against Example Input only, so they pass on any machine (and in CI).
 
-## VSCode
+## Building and running in VSCode
 
-Open the folder and install the recommended extensions when prompted (CMake Tools, clangd, CodeLLDB).
+**One-off setup**
 
-- **F5 → "Run Day"**: asks for the day and Puzzle/Example Input, builds, and runs under the debugger.
-- **F5 → "Run current Day"**: runs the Day whose `dayNN` folder the open file is in.
-- **Testing sidebar**: every test, with run and debug buttons.
-- **Terminal → Run Task → "aoc: new day"**: runs the scaffold script.
+1. Open the repo folder (`code .`).
+2. Accept the prompt to install the recommended extensions: **CMake Tools**, **clangd** and **CodeLLDB**.
+3. If CMake Tools asks for a configure preset, pick **Debug**. clangd starts giving completions once
+   configuring finishes (it reads `compile_commands.json`, which CMake Tools copies to the repo root).
 
-clangd reads `compile_commands.json`, which CMake Tools copies to the repo root after configuring.
+**Running a Day**
+
+Open **Run and Debug** (Ctrl+Shift+D), choose a configuration from the dropdown, then press **F5**:
+
+| Configuration | What it does |
+|---|---|
+| **Run Day** | Asks for the day number, then Puzzle or Example Input |
+| **Run current Day** | Runs the Day whose `dayNN` folder the open file is in (open a file in `cpp/dayNN/` or `tests/dayNN/` first) |
+| **Run all Days** | Runs every registered Day |
+
+F5 builds first, then runs under the debugger, so breakpoints work. Output appears in the
+**Debug Console**. F5 always uses the debug build, so use the CLI with the `release` preset for real
+timings.
+
+**Other shortcuts**
+
+- **Ctrl+Shift+B**: build without running.
+- **Testing panel** (flask icon): every googletest test, with run and debug buttons. Build once if it's empty.
+- **Ctrl+Shift+P → "Tasks: Run Task" → "aoc: new day"**: runs the scaffold script for a day number.
 
 ## CLion
 
