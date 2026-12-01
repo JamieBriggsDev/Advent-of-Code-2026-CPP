@@ -93,3 +93,6 @@ cmake-build-release
 /build/
 /.vs/
 /.idea/aws.xml
+.aoc-session
+.gitignore
+compile_commands.json
