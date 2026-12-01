@@ -8,8 +8,11 @@
 #include <functional>
 #include <set>
 #include <string>
+#include <vector>
 
-namespace core {
+#include "core/Hash.h"
+
+namespace aoc::core {
 
   class Pair {
   public:
@@ -30,7 +33,7 @@ namespace core {
       return sqrt(pow(x - other.x, 2) + pow(y - other.y, 2));
     }
 
-    bool setContainsPair(std::set<Pair> pairs) { return pairs.contains(core::Pair(x, y)); }
+    bool setContainsPair(std::set<Pair> pairs) { return pairs.contains(Pair(x, y)); }
 
     long long areaBetween(const Pair &pair) {
       long long xResult = std::abs(x - pair.x) + 1;
@@ -83,15 +86,17 @@ namespace core {
     bool operator>(const Pair &other) const { return (x > other.x) || (x == other.x && y > other.y); }
   };
 
-} // namespace core
+} // namespace aoc::core
 
 // Hash specialization for core::Pair
 namespace std {
   template<>
-  struct hash<core::Pair> {
-    std::size_t operator()(const core::Pair &p) const noexcept {
-      // Simple hash combining using bitwise operators
-      return std::hash<int>()(p.x) ^ (std::hash<int>()(p.y) << 1);
+  struct hash<aoc::core::Pair> {
+    std::size_t operator()(const aoc::core::Pair &p) const noexcept {
+      std::size_t seed = 0;
+      aoc::core::hashCombine(seed, p.x);
+      aoc::core::hashCombine(seed, p.y);
+      return seed;
     }
   };
 } // namespace std

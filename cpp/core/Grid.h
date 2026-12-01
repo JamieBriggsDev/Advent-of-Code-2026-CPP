@@ -7,61 +7,53 @@
 
 #include <string>
 #include <vector>
-#include <queue>
 
 #include "Pair.h"
 
-namespace core {
+namespace aoc::core {
 
   template <typename T>
   class Grid {
+    // Wrapped so Grid<bool> doesn't hit the std::vector<bool> specialisation,
+    // which can't hand out a bool&.
+    struct Cell {
+      T value;
+    };
+    std::vector<Cell> cells;
+
   protected:
     virtual T convertToObject(char c, int x, int y) = 0;
-    T** grid;
-    int verticalLength;
-    int horizontalLength;
-    [[nodiscard]] bool isPairValid(core::Pair pair) const {
+    int verticalLength = 0;
+    int horizontalLength = 0;
+    [[nodiscard]] bool isPairValid(const Pair &pair) const {
       return pair.x >= 0 && pair.y >= 0 && pair.x < getHorizontalLength() && pair.y < getVerticalLength();
     }
-    virtual ~Grid() {
-    }
+
   public:
-    void init (std::vector<std::string> rawRows) {
-      // First initialize **grid
-      // Get vertical length
-      this->verticalLength = rawRows.size();
-      // Get horizontal length
-      this->horizontalLength = rawRows[0].size();
-      // Initialize grid
-      grid = new T *[this->verticalLength];
-      for (int y = 0; y < this->verticalLength; ++y) {
-        grid[y] = new T[this->horizontalLength];
-        for (int x = 0; x < this->horizontalLength; ++x) {
-          grid[y][x] = convertToObject(rawRows[y][x], x, y);
+    virtual ~Grid() = default;
+
+    void init(const std::vector<std::string> &rawRows) {
+      verticalLength = static_cast<int>(rawRows.size());
+      horizontalLength = rawRows.empty() ? 0 : static_cast<int>(rawRows[0].size());
+      cells.clear();
+      cells.reserve(static_cast<std::size_t>(verticalLength) * horizontalLength);
+      for (int y = 0; y < verticalLength; ++y) {
+        for (int x = 0; x < horizontalLength; ++x) {
+          cells.push_back(Cell{convertToObject(rawRows[y][x], x, y)});
         }
       }
     }
-    [[nodiscard]] T** getGrid() const {
-      return grid;
-    }
-    [[nodiscard]] int getVerticalLength() const {
-      return verticalLength;
-    }
-    [[nodiscard]] int getHorizontalLength() const {
-      return horizontalLength;
-    }
 
-    // Override operator() to enable 2D array-like access to the grid property
-    T &operator()(int x, int y) {
-      return grid[y][x]; // Implement column-row access order
-    }
+    [[nodiscard]] int getVerticalLength() const { return verticalLength; }
+    [[nodiscard]] int getHorizontalLength() const { return horizontalLength; }
 
+    // 2D access in (x, y) = (column, row) order
+    T &operator()(int x, int y) { return cells[static_cast<std::size_t>(y) * horizontalLength + x].value; }
     const T &operator()(int x, int y) const {
-      return grid[y][x]; // Implement column-row access order for const objects
+      return cells[static_cast<std::size_t>(y) * horizontalLength + x].value;
     }
   };
 
-} // namespace core
-
+} // namespace aoc::core
 
 #endif // GRID_H

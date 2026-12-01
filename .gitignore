@@ -1,5 +1,14 @@
 # AOC
 /input/
+# adventofcode.com session cookie: this is your login, never commit it
+.aoc-session
+
+# macOS
+.DS_Store
+
+# clangd
+/compile_commands.json
+/.cache/
 
 ### C++ template
 # Compiled Object files

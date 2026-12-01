@@ -7,7 +7,7 @@
 #include <exception>
 #include <string>
 
-namespace core {
+namespace aoc::core {
 
 class AocException : public std::exception{
 
@@ -21,6 +21,6 @@ class AocException : public std::exception{
     }
   };
 
-} // core
+} // namespace aoc::core
 
 #endif //AOCEXCEPTION_H
