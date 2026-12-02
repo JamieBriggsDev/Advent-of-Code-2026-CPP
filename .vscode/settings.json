@@ -3,9 +3,8 @@
   "cmake.configureOnOpen": true,
   "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
   "cmake.ctest.testExplorerIntegrationEnabled": true,
-  // Debug with CodeLLDB on macOS and Linux, for both tests and the CMake debug button.
-  "cmake.ctest.debugLaunchTarget": "Debug test",
-  "cmake.debugConfig": { "type": "lldb" },
+  // macOS and Linux need different debuggers for tests, so don't set cmake.debugConfig or
+  // cmake.ctest.debugLaunchTarget here: each machine sets them in user settings (see README).
   // Show the whole multi-line GoogleTest failure inline (the default stops after the word "Failure").
   "cmake.ctest.failurePatterns": [
     { "regexp": "(.*?):(\\d+): *(?:error: *)(.*)" },

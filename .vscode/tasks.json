@@ -11,7 +11,7 @@
     {
       "label": "aoc: test",
       "type": "shell",
-      "command": "cmake --preset debug && cmake --build --preset debug && ctest --preset debug",
+      "command": "cmake --workflow --preset debug",
       "group": { "kind": "test", "isDefault": true },
       "problemMatcher": ["$gcc"]
     },

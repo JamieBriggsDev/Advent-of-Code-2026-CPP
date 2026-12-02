@@ -7,7 +7,7 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | Day                                            | Part One | Part Two |
 | ---------------------------------------------- | -------- | -------- |
 | [Day 1](https://adventofcode.com/2026/day/1)   | ⭐       | ⭐       |
-| [Day 2](https://adventofcode.com/2026/day/2)   |          |          |
+| [Day 2](https://adventofcode.com/2026/day/2)   | ⭐       | ⭐       |
 | [Day 3](https://adventofcode.com/2026/day/3)   |          |          |
 | [Day 4](https://adventofcode.com/2026/day/4)   |          |          |
 | [Day 5](https://adventofcode.com/2026/day/5)   |          |          |
@@ -133,8 +133,11 @@ Paths are resolved from the project root, so the binary works from any directory
 ### Testing
 
 ```shell
-ctest --preset release
+cmake --workflow --preset release   # configure, build, then test
 ```
+
+Use this instead of `ctest --preset release`, which only runs what was last built, so it can miss new
+tests or run deleted ones.
 
 Tests run against Example Input only, so they pass on any machine (and in CI).
 
@@ -143,7 +146,8 @@ Tests run against Example Input only, so they pass on any machine (and in CI).
 **One-off setup**
 
 1. Open the repo folder (`code .`).
-2. Accept the prompt to install the recommended extensions: **CMake Tools**, **clangd** and **CodeLLDB**.
+2. Accept the prompt to install the recommended extensions: **CMake Tools**, **clangd**, **CodeLLDB** and
+   **LLDB DAP** (only needed to debug tests on macOS).
 3. If CMake Tools asks for a configure preset, pick **Debug**. clangd starts giving completions once
    configuring finishes (it reads `compile_commands.json`, which CMake Tools copies to the repo root).
 
@@ -161,10 +165,44 @@ F5 builds first, then runs under the debugger, so breakpoints work. Output appea
 **Debug Console**. F5 always uses the debug build, so use the CLI with the `release` preset for real
 timings.
 
+**Debugging a test**
+
+macOS and Linux need different debuggers, so this is set up once on each machine, not in the repo.
+
+On a Mac:
+
+1. Install Apple's Command Line Tools if you haven't (`xcode-select --install`). They provide `lldb-dap`;
+   `xcrun -f lldb-dap` prints its path.
+2. Install the **LLDB DAP** extension: `code --install-extension llvm-vs-code-extensions.lldb-dap`.
+3. Press Cmd+Shift+P, run **Preferences: Open User Settings (JSON)** and add:
+
+   ```json
+   "cmake.debugConfig": { "type": "lldb-dap" },
+   "cmake.ctest.debugLaunchTarget": "Debug test (macOS, lldb-dap)"
+   ```
+
+4. Run **Developer: Reload Window**.
+
+On Linux, add these to your user settings instead, then reload the window:
+
+```json
+"cmake.debugConfig": { "type": "lldb" },
+"cmake.ctest.debugLaunchTarget": "Debug test (Linux, CodeLLDB)"
+```
+
+Then set a breakpoint and click **Debug** above a test, or use a test's debug button in the Testing panel.
+
+- User settings apply to every CMake project you open on that machine.
+- On a Mac, CodeLLDB (`"type": "lldb"`) crashes when it reads the variables in a test. If a debug session
+  dies at a breakpoint and the log mentions CodeLLDB, check the settings above.
+- The **Run Day** configurations still use CodeLLDB on both systems.
+
 **Other shortcuts**
 
 - **Ctrl+Shift+B**: build without running.
-- **Testing panel** (flask icon): every googletest test, with run and debug buttons. Build once if it's empty.
+- **Testing panel** (flask icon): every googletest test, with run and debug buttons. Its list is only
+  updated by a build, so after adding, renaming or deleting tests, build first (**Ctrl+Shift+B**).
+- **Ctrl+Shift+P → "Tasks: Run Test Task"**: configures, builds, then runs every test.
 - **Ctrl+Shift+P → "Tasks: Run Task" → "aoc: new day"**: runs the scaffold script for a day number.
 
 ## CLion
