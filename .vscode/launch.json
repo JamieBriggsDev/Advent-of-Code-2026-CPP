@@ -29,10 +29,19 @@
       "preLaunchTask": "aoc: build (debug)"
     },
     {
-      // Used by "Debug Test" in the Test Explorer. CMake Tools fills in the placeholders,
-      // so it doesn't work when started from the Run and Debug panel.
-      "name": "Debug test",
+      // The "Debug test" configurations are used by "Debug Test" in the Test Explorer. CMake Tools
+      // fills in the placeholders, so they don't work when started from the Run and Debug panel.
+      "name": "Debug test (Linux, CodeLLDB)",
       "type": "lldb",
+      "request": "launch",
+      "program": "${cmake.testProgram}",
+      "args": ["${cmake.testArgs}"],
+      "cwd": "${cmake.testWorkingDirectory}"
+    },
+    {
+      // CodeLLDB crashes on test locals with Homebrew GCC, so macOS uses Apple's lldb-dap.
+      "name": "Debug test (macOS, lldb-dap)",
+      "type": "lldb-dap",
       "request": "launch",
       "program": "${cmake.testProgram}",
       "args": ["${cmake.testArgs}"],

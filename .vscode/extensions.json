@@ -2,7 +2,8 @@
   "recommendations": [
     "ms-vscode.cmake-tools",
     "llvm-vs-code-extensions.vscode-clangd",
-    "vadimcn.vscode-lldb"
+    "vadimcn.vscode-lldb",
+    "llvm-vs-code-extensions.lldb-dap"
   ],
   "unwantedRecommendations": [
     "ms-vscode.cpptools"

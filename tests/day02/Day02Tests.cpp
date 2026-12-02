@@ -16,8 +16,7 @@ TEST(Day02_Tests, PartOneExample) {
 }
 
 TEST(Day02_Tests, PartTwoExample) {
-  GTEST_SKIP() << "Fill in the expected Part Two answer, then delete this line";
-  const Answer expected = 0; // from the puzzle text
+  const Answer expected = 32; // from the puzzle text
   Day02 day;
   day.exampleMode = true;
   EXPECT_EQ(day.partTwo(loadExampleInput(2, 2)), expected);
