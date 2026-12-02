@@ -17,6 +17,8 @@ set(AOC_YEAR 2026)
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+# No C++ modules here. Scanning adds GCC-only flags that clangd rejects.
+set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # All solution and harness code, compiled once and shared by the app and the tests.
