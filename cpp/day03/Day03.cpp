@@ -9,10 +9,14 @@ namespace aoc {
     auto forrest = Forrest(lines);
     
     return forrest.getTotalSquares();
-
   }
 
-  Answer Day03::partTwo([[maybe_unused]] const Input &input) { return "TODO"; }
+  Answer Day03::partTwo([[maybe_unused]] const Input &input) { 
+    auto lines = input.lines();
+    auto forrest = Forrest(lines);
+    
+    return forrest.getTotalSquares(true);
+   }
 
   REGISTER_DAY(3, Day03)
 
