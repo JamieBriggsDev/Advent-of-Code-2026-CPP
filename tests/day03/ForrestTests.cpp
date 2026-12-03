@@ -117,3 +117,137 @@ TEST(Forest_Tests, ShouldFindThirtySquaresExample) {
   // Then
   ASSERT_EQ(forrest.getTotalSquares(), 30);
 }
+
+//~~~~~~~~
+// Diagnal Tree Findings
+//~~~~~~~~
+
+
+TEST(Forest_Tests, ShouldFindNoSquares_RotatedCompatible) {
+  // Given
+  string rawInput = "....\n"
+                    "....\n"
+                    "....\n"
+                    "....\n";
+  vector<string> input = TestUtils::convertToVector(rawInput);
+  // When
+  Forrest forrest(input);
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 0);
+}
+
+TEST(Forest_Tests, ShouldFindOneSquareExampleOne_RotatedCompatible) {
+  // Given
+  string rawInput = "#.#\n"
+                    "...\n"
+                    "#.#\n";
+  vector<string> input = TestUtils::convertToVector(rawInput);
+  // When
+  Forrest forrest(input);
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 1);
+}
+
+TEST(Forest_Tests, ShouldFindOneSquareExampleTwo_RotatedCompatible) {
+  // Given
+  // When
+  Forrest forrest({
+    ".#..#",
+    ".....",
+    ".....",
+    ".#..#",
+    "....."});
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 1);
+}
+
+TEST(Forest_Tests, ShouldFindOneSquareExampleThree_RotatedCompatible) {
+  // Given
+  // When
+  Forrest forrest({
+    "#.###",
+    ".##.#",
+    "##.##",
+    ".#.#.",
+    ".##.#"});
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 5);
+}
+
+TEST(Forest_Tests, ShouldFindTwoSquaresExampleOne_RotatedCompatible) {
+  // Given
+  // When
+  Forrest forrest({
+    "#..#",
+    ".##.",
+    ".##.",
+    "#..#"});
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 2);
+}
+
+// Skipped example Two
+
+
+TEST(Forest_Tests, ShouldFindOneRoatedSquareExampleOne) {
+  // Given
+  // When
+  Forrest forrest({
+  ".#...",
+  "....#",
+  ".....",
+  "#....",
+  "...#."
+  });
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 1);
+}
+
+
+TEST(Forest_Tests, ShouldFindOneRoatedSquareExampleTwo) {
+  // Given
+  // When
+  Forrest forrest({
+  "....#..",
+".......",
+"#......",
+".......",
+"......#",
+".......",
+"..#....",
+  });
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 1);
+}
+
+TEST(Forest_Tests, ShouldFindSixRoatedSquareExampleOne) {
+  // Given
+  // When
+  Forrest forrest({
+  "#..#..#",
+".......",
+".......",
+"#..#..#",
+".......",
+".......",
+"#..#..#",
+  });
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 6);
+}
+
+TEST(Forest_Tests, ShouldFindSixRoatedSquareExampleTwo) {
+  // Given
+  // When
+  Forrest forrest({
+  "..#....",
+"....#..",
+".#....#",
+"...#...",
+"#....#.",
+"..#....",
+"....#..",
+  });
+  // Then
+  ASSERT_EQ(forrest.getTotalSquares(true), 6);
+}
