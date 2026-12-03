@@ -1,0 +1,25 @@
+#pragma once
+
+#include <utility>
+#include "../core/Grid.h"
+
+
+class Forrest : public aoc::core::Grid<char> {
+protected:
+  struct Square {
+    aoc::core::Pair tl, tr, bl, br;
+  };
+
+private:
+  std::vector<Square> findAllSquaresForTree(int x, int y);
+
+public:
+  explicit Forrest(std::vector<std::string> input) { this->init(std::move(input)); }
+
+  char convertToObject(char c, int x, int y) override { return c; }
+
+  size_t getTotalSquares();
+
+  // read-only: picks the const overload
+  [[nodiscard]] bool isTree(int x, int y) const { return (*this)(x, y) == '#'; }
+};
