@@ -77,3 +77,15 @@ TEST(BarcodeInstructionMatcher_Tests, ExampleOne) {
   // Then
   EXPECT_EQ(result, true);
 }
+
+TEST(BarcodeInstructionMatcher_Tests, ExampleTwo) {
+  // Given
+  std::string input = "vr";
+  std::string barcode = "?rv";
+
+  // When
+  const auto result = BarcodeInstructionMatcher::matches(input, barcode);
+
+  // Then
+  EXPECT_EQ(result, true);
+}
