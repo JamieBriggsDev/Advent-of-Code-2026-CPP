@@ -9,7 +9,7 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [Day 1](https://adventofcode.com/2026/day/1)   | ⭐       | ⭐       |
 | [Day 2](https://adventofcode.com/2026/day/2)   | ⭐       | ⭐       |
 | [Day 3](https://adventofcode.com/2026/day/3)   | ⭐       | ⭐       |
-| [Day 4](https://adventofcode.com/2026/day/4)   |          |          |
+| [Day 4](https://adventofcode.com/2026/day/4)   | ⭐       |          |
 | [Day 5](https://adventofcode.com/2026/day/5)   |          |          |
 | [Day 6](https://adventofcode.com/2026/day/6)   |          |          |
 | [Day 7](https://adventofcode.com/2026/day/7)   |          |          |
@@ -200,6 +200,22 @@ Then set a breakpoint and click **Debug** above a test, or use a test's debug bu
 - On a Mac, CodeLLDB (`"type": "lldb"`) crashes when it reads the variables in a test. If a debug session
   dies at a breakpoint and the log mentions CodeLLDB, check the settings above.
 - The **Run Day** configurations still use CodeLLDB on both systems.
+
+**Snippets**
+
+`.vscode/cpp.code-snippets` has templates for C++ files and headers. Type a prefix, accept the
+suggestion (Tab or Enter), then press Tab to move through the placeholders.
+
+| Prefix      | Inserts                                                                                     |
+| ----------- | ------------------------------------------------------------------------------------------- |
+| `classh`    | A header: `#pragma once`, `namespace aoc`, a class with constructor, destructor, copy, move |
+| `classcpp`  | The matching source file: includes the header, defines the constructor and destructor       |
+| `gtest`     | A test file that includes `dayNN/<Class>.h`, with two Given/When/Then example tests         |
+| `gtestcase` | One more Given/When/Then `TEST` to add to an existing test file                             |
+
+The class name defaults to the file's name: `classh` in `Foo.h` gives `class Foo`, and `gtest` in
+`FooTests.cpp` tests `Foo`. The namespace defaults to `aoc`, and `gtest` asks for the day folder
+(defaults to `day01`).
 
 **Other shortcuts**
 

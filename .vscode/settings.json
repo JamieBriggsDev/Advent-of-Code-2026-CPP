@@ -3,6 +3,9 @@
   "cmake.configureOnOpen": true,
   "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
   "cmake.ctest.testExplorerIntegrationEnabled": true,
+  // Run the whole selection in one ctest call. Off (the default), the Test Explorer starts a
+  // separate ctest process for every test, one after another, which is much slower than `task test`.
+  "cmake.ctest.allowParallelJobs": true,
   // macOS and Linux need different debuggers for tests, so don't set cmake.debugConfig or
   // cmake.ctest.debugLaunchTarget here: each machine sets them in user settings (see README).
   // Show the whole multi-line GoogleTest failure inline (the default stops after the word "Failure").
