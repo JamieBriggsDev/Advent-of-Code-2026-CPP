@@ -80,6 +80,10 @@ automatically.
 The cookie lasts roughly a month, so this is once per season. If it expires the script says so and still
 scaffolds the Day. Downloads are cached, never re-fetched, and never attempted before the puzzle unlocks.
 
+**Working on more than one machine?** After pulling, run `scripts/fetch-inputs.sh` to download the
+Puzzle Input for every Day that has a `cpp/dayNN` folder but no `input/dayNN.txt` yet (or pass day
+numbers, e.g. `scripts/fetch-inputs.sh 4 5`). Inputs you already have are left alone.
+
 Without a session, paste your input into `input/dayNN.txt` yourself. **Puzzle Inputs are never
 committed**: Advent of Code asks that they aren't shared.
 
@@ -204,6 +208,7 @@ Then set a breakpoint and click **Debug** above a test, or use a test's debug bu
   updated by a build, so after adding, renaming or deleting tests, build first (**Ctrl+Shift+B**).
 - **Ctrl+Shift+P → "Tasks: Run Test Task"**: configures, builds, then runs every test.
 - **Ctrl+Shift+P → "Tasks: Run Task" → "aoc: new day"**: runs the scaffold script for a day number.
+- **Ctrl+Shift+P → "Tasks: Run Task" → "aoc: fetch inputs"**: downloads any missing Puzzle Inputs.
 
 ## CLion
 
@@ -218,5 +223,6 @@ cpp/dayNN/     one folder per Day
 tests/         googletest tests, mirroring cpp/
 examples/      Example Inputs (committed)
 input/         Puzzle Inputs (git-ignored)
-scripts/       new-day.sh, set-year.sh
+scripts/       new-day.sh, fetch-inputs.sh, set-year.sh
+Taskfile.yml   `task` shortcuts for the scripts and build (run `task` to list them)
 ```

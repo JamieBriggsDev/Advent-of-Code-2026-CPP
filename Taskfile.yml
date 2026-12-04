@@ -1,0 +1,45 @@
+# Shortcuts for this repo's scripts and CMake presets. Needs go-task: https://taskfile.dev
+#
+#   task                     list every task
+#   task new-day -- 4        scaffold Day 4 (and download its Puzzle Input)
+#   task fetch-inputs        download missing Puzzle Inputs (or: task fetch-inputs -- 4 5)
+#   task run -- 3 -e         build, then run Day 3 against its Example Input
+version: "3"
+
+tasks:
+  default:
+    silent: true
+    cmds:
+      - task --list
+
+  new-day:
+    desc: "Scaffold a Day and download its Puzzle Input (task new-day -- <day>)"
+    cmds:
+      - scripts/new-day.sh {{.CLI_ARGS}}
+
+  fetch-inputs:
+    desc: "Download missing Puzzle Inputs for every scaffolded Day (or task fetch-inputs -- <day> ...)"
+    cmds:
+      - scripts/fetch-inputs.sh {{.CLI_ARGS}}
+
+  set-year:
+    desc: "Change the event year (task set-year -- <year>)"
+    cmds:
+      - scripts/set-year.sh {{.CLI_ARGS}}
+
+  build:
+    desc: "Configure and build (release)"
+    cmds:
+      - cmake --preset release
+      - cmake --build --preset release
+
+  test:
+    desc: "Configure, build and run every test (release)"
+    cmds:
+      - cmake --workflow --preset release
+
+  run:
+    desc: "Build, then run the aoc CLI with any arguments (task run -- 3 -e)"
+    deps: [build]
+    cmds:
+      - ./build/release/aoc {{.CLI_ARGS}}

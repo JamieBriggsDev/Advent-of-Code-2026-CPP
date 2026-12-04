@@ -20,6 +20,12 @@
       "type": "shell",
       "command": "${workspaceFolder}/scripts/new-day.sh ${input:day}",
       "problemMatcher": []
+    },
+    {
+      "label": "aoc: fetch inputs",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/fetch-inputs.sh",
+      "problemMatcher": []
     }
   ],
   "inputs": [
