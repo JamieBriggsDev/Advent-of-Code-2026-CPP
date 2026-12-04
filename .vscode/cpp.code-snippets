@@ -1,0 +1,102 @@
+{
+  // Project snippets. Type the prefix in a C++ file and accept the suggestion (Tab/Enter),
+  // then Tab through the placeholders. The class name defaults to the file's name.
+  // (*.h files are associated with "cpp" in settings.json, so the scope covers headers too.)
+  "C++ class header": {
+    "scope": "cpp",
+    "prefix": "classh",
+    "description": "Class declaration for a header file",
+    "body": [
+      "#pragma once",
+      "",
+      "namespace ${1:aoc} {",
+      "",
+      "  class ${2:${TM_FILENAME_BASE}} {",
+      "  public:",
+      "    $2();",
+      "    ~$2();",
+      "",
+      "    $2(const $2 &) = default;",
+      "    $2 &operator=(const $2 &) = default;",
+      "    $2($2 &&) noexcept = default;",
+      "    $2 &operator=($2 &&) noexcept = default;",
+      "",
+      "  private:",
+      "    $0",
+      "  };",
+      "",
+      "} // namespace $1",
+      ""
+    ]
+  },
+  "C++ class source": {
+    "scope": "cpp",
+    "prefix": "classcpp",
+    "description": "Class definitions for a source file",
+    "body": [
+      "#include \"${2:${TM_FILENAME_BASE}}.h\"",
+      "",
+      "namespace ${1:aoc} {",
+      "",
+      "  $2::$2() {",
+      "    $0",
+      "  }",
+      "",
+      "  $2::~$2() = default;",
+      "",
+      "} // namespace $1",
+      ""
+    ]
+  },
+  "GoogleTest file": {
+    "scope": "cpp",
+    "prefix": "gtest",
+    "description": "GoogleTest file for a class, with example Given/When/Then tests",
+    "body": [
+      "#include <gtest/gtest.h>",
+      "",
+      "#include \"${1:day01}/${2:${TM_FILENAME_BASE/(.*)Tests$/$1/}}.h\"",
+      "",
+      "using namespace aoc;",
+      "",
+      "TEST(${3:$2_Tests}, ${4:ShouldDoSomething}) {",
+      "  // Given",
+      "  $2 subject;",
+      "",
+      "  // When",
+      "  const auto actual = ${5:subject.method()};",
+      "",
+      "  // Then",
+      "  EXPECT_EQ(actual, ${6:expected});",
+      "}",
+      "",
+      "TEST($3, ${7:ShouldHandleEdgeCase}) {",
+      "  // Given",
+      "  $2 subject;",
+      "",
+      "  // When / Then",
+      "  EXPECT_TRUE(${8:subject.condition()});",
+      "  $0",
+      "}",
+      ""
+    ]
+  },
+  "GoogleTest case": {
+    "scope": "cpp",
+    "prefix": "gtestcase",
+    "description": "A single GoogleTest TEST with Given/When/Then sections",
+    "body": [
+      "TEST(${1:${TM_FILENAME_BASE/(.*)Tests$/$1_Tests/}}, ${2:ShouldDoSomething}) {",
+      "  // Given",
+      "  $3",
+      "",
+      "  // When",
+      "  const auto actual = $4;",
+      "",
+      "  // Then",
+      "  EXPECT_EQ(actual, ${5:expected});",
+      "}",
+      "$0"
+    ]
+  }
+}

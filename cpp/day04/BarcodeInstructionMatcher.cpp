@@ -1,0 +1,20 @@
+#include "day04/BarcodeInstructionMatcher.h"
+
+bool aoc::BarcodeInstructionMatcher::matches(const std::string &input,
+                                             const std::string &barcode) {
+
+  size_t barcodeIndex = 0;
+
+  while (barcodeIndex < barcode.length()) {
+    for (const auto instruction: input) {
+        if (barcodeIndex < barcode.length()) {
+            auto barcodeChar = barcode[barcodeIndex];
+            if(instruction != barcodeChar && barcodeChar != '?') {
+                return false;
+            }
+            ++barcodeIndex;
+        }
+    }
+  }
+  return true;
+}
