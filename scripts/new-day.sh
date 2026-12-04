@@ -14,9 +14,11 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 die() { echo "error: $*" >&2; exit 1; }
 
+# shellcheck source=lib/aoc-input.sh
+source "$root/scripts/lib/aoc-input.sh"
+
 # The event year lives in CMakeLists.txt (set(AOC_YEAR ...)); change it with scripts/set-year.sh.
-YEAR="$(sed -n 's/^set(AOC_YEAR \([0-9]\{4\}\)).*/\1/p' "$root/CMakeLists.txt")"
-[[ -n "$YEAR" ]] || die "couldn't read AOC_YEAR from CMakeLists.txt"
+[[ -n "$(aoc_year)" ]] || die "couldn't read AOC_YEAR from CMakeLists.txt"
 
 [[ $# -eq 1 && "$1" =~ ^[0-9]+$ ]] || die "usage: scripts/new-day.sh <day 1-$LAST_DAY>"
 day=$((10#$1))
@@ -27,7 +29,6 @@ class="Day$nn"
 src_dir="$root/cpp/day$nn"
 test_dir="$root/tests/day$nn"
 example_file="$root/examples/day$nn.txt"
-input_file="$root/input/day$nn.txt"
 
 [[ -e "$src_dir" ]] && die "cpp/day$nn already exists; refusing to overwrite"
 [[ -e "$test_dir" ]] && die "tests/day$nn already exists; refusing to overwrite"
@@ -102,55 +103,5 @@ echo "  examples/day$nn.txt  (paste the Example Input here)"
 
 # ---- Optional Puzzle Input download ------------------------------------------------------
 
-manual_hint="Paste your Puzzle Input from https://adventofcode.com/$YEAR/day/$day/input into input/day$nn.txt"
-
-if [[ -s "$input_file" ]]; then
-  echo "Puzzle Input already cached at input/day$nn.txt"
-  exit 0
-fi
-
-session="${AOC_SESSION:-}"
-if [[ -z "$session" && -f "$root/.aoc-session" ]]; then
-  session="$(tr -d '[:space:]' < "$root/.aoc-session")"
-fi
-if [[ -z "$session" ]]; then
-  echo "No session configured (AOC_SESSION or .aoc-session), skipping download."
-  echo "$manual_hint"
-  exit 0
-fi
-
-# Puzzles unlock at midnight US Eastern (UTC-5) = 05:00 UTC.
-if unlock=$(date -u -d "$YEAR-12-$nn 05:00:00" +%s 2>/dev/null); then
-  if (( $(date -u +%s) < unlock )); then
-    echo "Day $day hasn't unlocked yet, skipping download. Re-run after it unlocks, or:"
-    echo "$manual_hint"
-    exit 0
-  fi
-fi
-
-# AoC asks automated tools to identify themselves; default to this repo's public URL.
-if [[ -z "${AOC_USER_AGENT:-}" ]]; then
-  remote="$(git -C "$root" remote get-url origin 2>/dev/null || true)"
-  remote="${remote%.git}"
-  remote="${remote/git@github.com:/https://github.com/}"
-  AOC_USER_AGENT="${remote:-advent-of-code-cpp} (scripts/new-day.sh)"
-fi
-
-# Pass the cookie via a temp header file so it never appears in the process list.
-header_file="$(mktemp)"
-tmp_input="$(mktemp)"
-trap 'rm -f "$header_file" "$tmp_input"' EXIT
-printf 'Cookie: session=%s\n' "$session" > "$header_file"
-
-status=$(curl -sS -o "$tmp_input" -w '%{http_code}' \
-  -A "$AOC_USER_AGENT" -H "@$header_file" \
-  "https://adventofcode.com/$YEAR/day/$day/input") || status="curl-failed"
-
-if [[ "$status" == "200" ]]; then
-  mv "$tmp_input" "$input_file"
-  echo "Downloaded Puzzle Input to input/day$nn.txt"
-else
-  echo "Download failed (HTTP $status). Your session cookie has probably expired:" >&2
-  echo "copy a fresh 'session' cookie from adventofcode.com into .aoc-session." >&2
-  echo "$manual_hint" >&2
-fi
+# A missing session, a locked puzzle or a failed download still leaves the Day scaffolded.
+aoc_download_input "$day" || true
