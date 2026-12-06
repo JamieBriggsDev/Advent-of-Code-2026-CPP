@@ -9,8 +9,7 @@ using namespace aoc;
 // has a different example), fill in each expected Answer, then delete the GTEST_SKIP() line.
 
 TEST(Day05_Tests, PartOneExample) {
-  GTEST_SKIP() << "Fill in the expected Part One answer, then delete this line";
-  const Answer expected = 0; // from the puzzle text
+  const Answer expected = 4268; // from the puzzle text
   Day05 day;
   day.exampleMode = true;
   EXPECT_EQ(day.partOne(loadExampleInput(5, 1)), expected);
