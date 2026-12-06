@@ -9,8 +9,11 @@ namespace aoc {
     LightGridCreator();
     ~LightGridCreator();
 
-    static Light* findWithFewestConnections(std::set<Light*> lights, std::set<Light*> toIgnore = {});
-    static Light*** createGrid(std::set<Light*> lights);
+    static Light *findWithFewestConnections(std::set<Light *> lights,
+                                            std::set<Light *> toIgnore = {});
+
+    static std::vector<std::vector<Light *>>
+      createGrid(const std::set<Light *> &lights);
 
     LightGridCreator(const LightGridCreator &) = default;
     LightGridCreator &operator=(const LightGridCreator &) = default;
@@ -18,7 +21,6 @@ namespace aoc {
     LightGridCreator &operator=(LightGridCreator &&) noexcept = default;
 
   private:
-    
   };
 
 } // namespace aoc

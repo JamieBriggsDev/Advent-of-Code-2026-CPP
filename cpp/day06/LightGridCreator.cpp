@@ -2,9 +2,28 @@
 
 namespace aoc {
 
-  LightGridCreator::LightGridCreator() {}
+  // Is there a light connected to both a and b, other than `except`?
+  static bool shareNeighbourOtherThan(Light *a, Light *b, Light *except) {
+    const auto aConnections = a->getAllConnectedLights();
+    const auto bConnections = b->getAllConnectedLights();
+    for (Light *n : aConnections) {
+      if (n != except && bConnections.contains(n)) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-  LightGridCreator::~LightGridCreator() = default;
+  // The light continuing in a straight line from prev -> current,
+  // or nullptr if current is at the edge of the grid.
+  static Light *straightOn(Light *prev, Light *current) {
+    for (Light *n : current->getAllConnectedLights()) {
+      if (n != prev && !shareNeighbourOtherThan(n, prev, current)) {
+        return n;
+      }
+    }
+    return nullptr;
+  }
 
   Light *
     LightGridCreator::findWithFewestConnections(std::set<Light *> lights,
@@ -25,72 +44,55 @@ namespace aoc {
     return result;
   }
 
+  std::vector<std::vector<Light *>>
+    LightGridCreator::createGrid(const std::set<Light *> &lights) {
 
-  Light ***LightGridCreator::createGrid(std::set<Light *> lights) {
+    // A corner: fewest connections
+    Light *origin = findWithFewestConnections(lights, {});
+    std::set<Light *> tracked{origin};
 
-    // Find light with fewest connections
-    Light *origin = findWithFewestConnections(lights);
-
-    auto result = new Light **[lights.size()];
-
-    // Just creating by size for now, this could be better
-    auto lightRow = new Light *[lights.size()];
-    // Use the origin points connections to create a row. Also add lights to a
-    // set to know what shouldn't be used.
-    std::set<Light *> alreadyTracked;
-    alreadyTracked.emplace(origin);
-
-
-    // Set the start of the row to the origin
-    Light *startOfRow = origin;
-    int yIdx = 0;
-
-    while (startOfRow != nullptr) {
-
-
-      Light *currentLight = startOfRow;
-      int idx = 0;
-      lightRow[idx++] = startOfRow;
-
-      // This will track if the end of the row is found. All lights (excluding
-      // origin) will have the same number of connections, apart from the end
-      // due to being the egde of the grid.
-      bool foundEndOfRow = false;
-      while (foundEndOfRow == false) {
-        auto currentLightConnections = currentLight->getAllConnectedLights();
-
-        Light *nextLight =
-          findWithFewestConnections(currentLightConnections, alreadyTracked);
-
-        // See if end of row
-        if (nextLight->getAllConnectedLights().size() <
-            currentLight->getAllConnectedLights().size()) {
-          foundEndOfRow = true;
-        }
-
-        if (nextLight != nullptr) {
-          lightRow[idx] = nextLight;
-          // temp
-          auto one = lightRow[0];
-          auto two = lightRow[1];
-          auto three = lightRow[2];
-          alreadyTracked.emplace(nextLight);
-          idx++;
-        }
-
-        currentLight = nextLight;
+    // First row: step off the corner in either direction, then keep going straight
+    std::vector<Light *> firstRow{origin};
+    const auto originConnections = origin->getAllConnectedLights();
+    if (!originConnections.empty()) {
+      Light *prev = origin;
+      Light *current = *originConnections.begin();
+      while (current != nullptr) {
+        firstRow.push_back(current);
+        tracked.insert(current);
+        Light *next = straightOn(prev, current);
+        prev = current;
+        current = next;
       }
-
-      // Finalise row and add to result
-      result[yIdx] = lightRow;
-      yIdx++;
-
-      // Start next row
-      startOfRow = findWithFewestConnections(startOfRow->getAllConnectedLights(), alreadyTracked);
-      alreadyTracked.emplace(startOfRow);
     }
 
-    return result;
+    std::vector<std::vector<Light *>> grid{firstRow};
+
+    // Every later row: each light is the one untracked neighbour of the light above
+    while (true) {
+      std::vector<Light *> row;
+      for (Light *above : grid.back()) {
+        Light *below = nullptr;
+        for (Light *n : above->getAllConnectedLights()) {
+          if (!tracked.contains(n)) {
+            below = n;
+            break;
+          }
+        }
+        if (below == nullptr) {
+          break;
+        }
+        row.push_back(below);
+        tracked.insert(below);
+      }
+
+      if (row.size() != grid.back().size()) {
+        break; // ran off the bottom (or the data isn't a full rectangle)
+      }
+      grid.push_back(std::move(row));
+    }
+
+    return grid;
   }
 
 } // namespace aoc

@@ -7,15 +7,15 @@ namespace aoc {
     
     this->connectedLights = std::set<Light*>();
     for(auto light : connectedLights){
-      this->addLight(light);
-      light->addLight(this);
+      this->addConnection(light);
+      light->addConnection(this);
     }
   }
 
   Light::~Light() = default;
 
 
-  void Light::addLight(Light *light){
+  void Light::addConnection(Light *light){
     this->connectedLights.emplace(light);
   }
 

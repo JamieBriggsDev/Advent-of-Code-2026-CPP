@@ -7,7 +7,6 @@ using namespace aoc;
 
 // Paste the Example Input into examples/day06.txt (and examples/day06-2.txt if Part Two
 // has a different example), fill in each expected Answer, then delete the GTEST_SKIP() line.
-
 TEST(Day06_Tests, PartOneExample) {
   const Answer expected = 6; // from the puzzle text
   Day06 day;

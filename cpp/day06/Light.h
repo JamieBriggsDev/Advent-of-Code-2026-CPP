@@ -17,8 +17,11 @@ namespace aoc {
 
     std::set<Light *> getAllConnectedLights() { return this->connectedLights; }
 
-  protected:
-    void addLight(Light *light);
+    void addConnection(Light *light);
+
+    int getId(){
+      return this->id;
+    }
 
   private:
     int id;
