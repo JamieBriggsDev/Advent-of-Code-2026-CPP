@@ -5,12 +5,12 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 ## Days
 
 | Day                                            | Part One | Part Two |
-|------------------------------------------------|----------|----------|
+| ---------------------------------------------- | -------- | -------- |
 | [Day 1](https://adventofcode.com/2026/day/1)   | ⭐       | ⭐       |
 | [Day 2](https://adventofcode.com/2026/day/2)   | ⭐       | ⭐       |
 | [Day 3](https://adventofcode.com/2026/day/3)   | ⭐       | ⭐       |
 | [Day 4](https://adventofcode.com/2026/day/4)   | ⭐       |          |
-| [Day 5](https://adventofcode.com/2026/day/5)   |          |          |
+| [Day 5](https://adventofcode.com/2026/day/5)   | ⭐       |          |
 | [Day 6](https://adventofcode.com/2026/day/6)   | ⭐       |          |
 | [Day 7](https://adventofcode.com/2026/day/7)   |          |          |
 | [Day 8](https://adventofcode.com/2026/day/8)   |          |          |
@@ -58,7 +58,7 @@ scripts/new-day.sh 3
 This creates:
 
 | File                             | What to do with it                                                             |
-|----------------------------------|--------------------------------------------------------------------------------|
+| -------------------------------- | ------------------------------------------------------------------------------ |
 | `cpp/day03/Day03.h`, `Day03.cpp` | Write the solution in `partOne` / `partTwo`                                    |
 | `tests/day03/Day03Tests.cpp`     | Fill in the expected Example answers, delete the `GTEST_SKIP()` lines          |
 | `examples/day03.txt`             | Paste the Example Input from the puzzle text                                   |
@@ -160,7 +160,7 @@ Tests run against Example Input only, so they pass on any machine (and in CI).
 Open **Run and Debug** (Ctrl+Shift+D), choose a configuration from the dropdown, then press **F5**:
 
 | Configuration       | What it does                                                                                                |
-|---------------------|-------------------------------------------------------------------------------------------------------------|
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
 | **Run Day**         | Asks for the day number, then Puzzle or Example Input                                                       |
 | **Run current Day** | Runs the Day whose `dayNN` folder the open file is in (open a file in `cpp/dayNN/` or `tests/dayNN/` first) |
 | **Run all Days**    | Runs every registered Day                                                                                   |
@@ -209,7 +209,7 @@ Then set a breakpoint and click **Debug** above a test, or use a test's debug bu
 suggestion (Tab or Enter), then press Tab to move through the placeholders.
 
 | Prefix      | Inserts                                                                                     |
-|-------------|---------------------------------------------------------------------------------------------|
+| ----------- | ------------------------------------------------------------------------------------------- |
 | `classh`    | A header: `#pragma once`, `namespace aoc`, a class with constructor, destructor, copy, move |
 | `classcpp`  | The matching source file: includes the header, defines the constructor and destructor       |
 | `gtest`     | A test file that includes `dayNN/<Class>.h`, with two Given/When/Then example tests         |
