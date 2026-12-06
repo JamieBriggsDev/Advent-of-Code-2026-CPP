@@ -5,13 +5,13 @@ My C++26 solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 ## Days
 
 | Day                                            | Part One | Part Two |
-| ---------------------------------------------- | -------- | -------- |
+|------------------------------------------------|----------|----------|
 | [Day 1](https://adventofcode.com/2026/day/1)   | ⭐       | ⭐       |
 | [Day 2](https://adventofcode.com/2026/day/2)   | ⭐       | ⭐       |
 | [Day 3](https://adventofcode.com/2026/day/3)   | ⭐       | ⭐       |
 | [Day 4](https://adventofcode.com/2026/day/4)   | ⭐       |          |
 | [Day 5](https://adventofcode.com/2026/day/5)   |          |          |
-| [Day 6](https://adventofcode.com/2026/day/6)   |          |          |
+| [Day 6](https://adventofcode.com/2026/day/6)   | ⭐       |          |
 | [Day 7](https://adventofcode.com/2026/day/7)   |          |          |
 | [Day 8](https://adventofcode.com/2026/day/8)   |          |          |
 | [Day 9](https://adventofcode.com/2026/day/9)   |          |          |
@@ -58,7 +58,7 @@ scripts/new-day.sh 3
 This creates:
 
 | File                             | What to do with it                                                             |
-| -------------------------------- | ------------------------------------------------------------------------------ |
+|----------------------------------|--------------------------------------------------------------------------------|
 | `cpp/day03/Day03.h`, `Day03.cpp` | Write the solution in `partOne` / `partTwo`                                    |
 | `tests/day03/Day03Tests.cpp`     | Fill in the expected Example answers, delete the `GTEST_SKIP()` lines          |
 | `examples/day03.txt`             | Paste the Example Input from the puzzle text                                   |
@@ -150,8 +150,8 @@ Tests run against Example Input only, so they pass on any machine (and in CI).
 **One-off setup**
 
 1. Open the repo folder (`code .`).
-2. Accept the prompt to install the recommended extensions: **CMake Tools**, **clangd**, **CodeLLDB** and
-   **LLDB DAP** (only needed to debug tests on macOS).
+2. Accept the prompt to install the recommended extensions: **CMake Tools**, **clangd**, **CodeLLDB** and **LLDB DAP**
+   (only needed to debug tests on macOS).
 3. If CMake Tools asks for a configure preset, pick **Debug**. clangd starts giving completions once
    configuring finishes (it reads `compile_commands.json`, which CMake Tools copies to the repo root).
 
@@ -160,13 +160,13 @@ Tests run against Example Input only, so they pass on any machine (and in CI).
 Open **Run and Debug** (Ctrl+Shift+D), choose a configuration from the dropdown, then press **F5**:
 
 | Configuration       | What it does                                                                                                |
-| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+|---------------------|-------------------------------------------------------------------------------------------------------------|
 | **Run Day**         | Asks for the day number, then Puzzle or Example Input                                                       |
 | **Run current Day** | Runs the Day whose `dayNN` folder the open file is in (open a file in `cpp/dayNN/` or `tests/dayNN/` first) |
 | **Run all Days**    | Runs every registered Day                                                                                   |
 
-F5 builds first, then runs under the debugger, so breakpoints work. Output appears in the
-**Debug Console**. F5 always uses the debug build, so use the CLI with the `release` preset for real
+F5 builds first, then runs under the debugger, so breakpoints work. Output appears in the **Debug Console**. F5 always
+uses the debug build, so use the CLI with the `release` preset for real
 timings.
 
 **Debugging a test**
@@ -190,7 +190,9 @@ On a Mac:
 On Linux, add these to your user settings instead, then reload the window:
 
 ```json
-"cmake.debugConfig": { "type": "lldb" },
+"cmake.debugConfig": {
+  "type": "lldb"
+},
 "cmake.ctest.debugLaunchTarget": "Debug test (Linux, CodeLLDB)"
 ```
 
@@ -207,15 +209,14 @@ Then set a breakpoint and click **Debug** above a test, or use a test's debug bu
 suggestion (Tab or Enter), then press Tab to move through the placeholders.
 
 | Prefix      | Inserts                                                                                     |
-| ----------- | ------------------------------------------------------------------------------------------- |
+|-------------|---------------------------------------------------------------------------------------------|
 | `classh`    | A header: `#pragma once`, `namespace aoc`, a class with constructor, destructor, copy, move |
 | `classcpp`  | The matching source file: includes the header, defines the constructor and destructor       |
 | `gtest`     | A test file that includes `dayNN/<Class>.h`, with two Given/When/Then example tests         |
 | `gtestcase` | One more Given/When/Then `TEST` to add to an existing test file                             |
 
 The class name defaults to the file's name: `classh` in `Foo.h` gives `class Foo`, and `gtest` in
-`FooTests.cpp` tests `Foo`. The namespace defaults to `aoc`, and `gtest` asks for the day folder
-(defaults to `day01`).
+`FooTests.cpp` tests `Foo`. The namespace defaults to `aoc`, and `gtest` asks for the day folder (defaults to `day01`).
 
 **Other shortcuts**
 
