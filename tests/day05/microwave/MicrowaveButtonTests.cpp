@@ -96,14 +96,14 @@ TEST(MicrowaveButton_Tests, DivideButton_ShouldAdjustTwiceAndRoundDown) {
 TEST(MicrowaveButton_Tests, ReplaceButton_ShouldAdjustNothing) {
   // Given
   Screen screen;
-  screen.setDisplay(12345789);
+  screen.setDisplay(1234);
 
   // When
   ReplaceAllButton replaceButton(6, 2);
   replaceButton.process(screen);
 
   // Then
-  EXPECT_EQ(screen.getDisplay(), 12345789);
+  EXPECT_EQ(screen.getDisplay(), 1234);
 }
 
 TEST(MicrowaveButton_Tests, ReplaceButton_ShouldReplaceAllInstanced) {
