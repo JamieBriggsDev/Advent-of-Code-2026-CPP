@@ -4,7 +4,7 @@
 
 class MicrowaveButton {
 public:
-  virtual void process(Screen &screen) = 0;
+  virtual void process(Screen &screen) const = 0;
   virtual ~MicrowaveButton() = default;
 };
 
@@ -14,7 +14,7 @@ private:
 
 public:
   explicit AppendButton(int input) : appendValue(input) {}
-  void process(Screen &screen);
+  void process(Screen &screen) const;
   [[nodiscard]] int getValue() const{
     return this->appendValue;
   }
@@ -26,7 +26,7 @@ private:
 
 public:
   explicit MultiplyButton(int input) : multiplyValue(input) {}
-  void process(Screen &screen);
+  void process(Screen &screen) const;
   [[nodiscard]] int getValue() const{
     return this->multiplyValue;
   }
@@ -38,7 +38,7 @@ private:
 
 public:
   explicit DivideButton(int input) : divideValue(input) {}
-  void process(Screen &screen);
+  void process(Screen &screen) const;
   [[nodiscard]] int getValue() const{
     return this->divideValue;
   }
@@ -51,7 +51,7 @@ private:
 public:
   ReplaceAllButton(int target, int value) :
       target(target + '0'), value(value + '0') {}
-  void process(Screen &screen);
+  void process(Screen &screen) const;
   [[nodiscard]] char getTarget() const{
     return this->target;
   }
@@ -62,10 +62,10 @@ public:
 
 class OctalButton : public MicrowaveButton {
 public:
-  void process(Screen &screen);
+  void process(Screen &screen) const;
 };
 
 class BackspaceButton : public MicrowaveButton {
 public:
-  void process(Screen &screen);
+  void process(Screen &screen) const;
 };

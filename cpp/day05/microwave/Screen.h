@@ -13,5 +13,7 @@ public:
   ScreenValue getDisplay() { return this->displayValue; }
 
   void setDisplay(ScreenValue newValue) { 
-    this->displayValue = newValue; }
+    if(newValue < 10000){
+      this->displayValue = newValue; }
+    }
 };
